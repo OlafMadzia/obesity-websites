@@ -133,7 +133,7 @@ const parts = Array.from({ length: CN }, () => ({ life: 0, p: new THREE.Vector3(
 const M = new THREE.Matrix4(); const Q = new THREE.Quaternion(); const V = new THREE.Vector3(); const ZERO = new THREE.Matrix4().makeScale(0, 0, 0)
 for (let i = 0; i < CN; i++) { bits.setMatrixAt(i, ZERO); bits.setColorAt(i, new THREE.Color('#fff')) }
 export function burst (at, n = 26, cols = [COL.coral, COL.yellow, COL.blue, COL.pink, COL.white], pow = 5) {
-  if (calm) n = Math.min(n, 8)
+  return // no confetti: this is an information site
   for (let i = 0; i < n; i++) {
     const b = parts[ci]; b.life = rand(0.9, 1.6); b.p.copy(at); const a = rand(TAU); b.v.set(Math.cos(a) * rand(1, pow * 0.6), rand(pow * 0.6, pow * 1.5), Math.sin(a) * rand(1, pow * 0.6)); b.w = rand(-9, 9); b.s = rand(0.7, 1.5); b.g = 11
     bits.setColorAt(ci, new THREE.Color(pick(cols))); ci = (ci + 1) % CN

@@ -34,7 +34,7 @@ class Sleep extends Stop {
     const was = this.h; this.h = h; this.hunger = clamp((7.3 - h) / 3.2)
     this.in.style.setProperty('--f', `${(h - 4) / 6 * 100}%`)
     this.out.textContent = `${h % 1 ? Math.floor(h) + '½' : h} hours`
-    say(this.msg, h < 7 ? (h <= 5 ? 'The fridge is <b>very</b> loud tonight.' : 'A bit short. The fridge has noticed.') : h <= 9 ? 'On target. The fridge can wait until breakfast.' : 'A long one. Some nights call for it.')
+    say(this.msg, h < 7 ? (h <= 5 ? 'Far less than most adults need. Hunger goes up.' : 'Below the recommended range.') : h <= 9 ? 'Within the recommended range.' : 'More than most adults need, though some nights call for it.')
     if (was < 7 && h >= 7) sound.pop(0.8)
     if (was >= 7 && h < 7) { sound.boing(); this.app.walker.hop(3) }
   }
@@ -72,7 +72,7 @@ class Street extends Stop {
     const it = this.items[k]; it.on = !it.on; it.b.setAttribute('aria-pressed', it.on)
     if (it.on) { it.o.visible = true; it.d = calm ? 0 : 1; it.v = 0; it.landed = false; sound.pop(1.2) } else { sound.pop(0.7); burst(worldOf(it.o, 0, 1, 0), 12, ['#fff3da', COL.white]); it.gone = 1 }
     const n = Object.values(this.items).filter(i => i.on).length
-    say(this.msg, [`<b>1</b> easy choice on this street.`, `<b>2</b> easy choices. That’s a start.`, `<b>3</b> easy choices. People are stopping to chat.`, `<b>4</b> easy choices. The bench is rarely empty.`, `<b>5</b> easy choices, and nobody needed more willpower.`][n])
+    say(this.msg, [`<b>1</b> easy choice on this street.`, `<b>2</b> easy choices on this street.`, `<b>3</b> easy choices on this street.`, `<b>4</b> easy choices on this street.`, `<b>5</b> easy choices, and nobody needed more willpower.`][n])
     if (n === 4) setTimeout(() => { this.app.walker.cheer(); sound.win(); burst(V.set(0.5, R + 3.5, 0).clone(), 50) }, 900)
   }
 
@@ -116,10 +116,10 @@ class Lunch extends Stop {
     const n = +b.dataset.drink; const last = this.total; this.total += n; this.col.set(b.dataset.color); this.lv.v = 0.05; this.lv.to = 1; sound.pour(); this.queue += n; this.app.walker.hop(3)
     this.num.textContent = this.total; this.bar.style.setProperty('--n', clamp(this.total / 24) * 100 + '%'); this.bar.classList.toggle('over', this.total >= 12)
     const name = b.textContent.trim().toLowerCase()
-    say(this.msg, n === 0 ? (last ? 'Water adds <b>nothing</b> to the pile.' : '<b>No sugar at all.</b> Now try one of the others.') : this.total < 12 ? `One ${name}, <b>${n}</b> teaspoons.` : last < 12 ? `That ${name} takes you past <b>12</b>, the suggested limit for a day.` : `<b>${this.total}</b> teaspoons so far. The table is getting full.`)
+    say(this.msg, n === 0 ? (last ? 'Water adds <b>nothing</b> to the pile.' : '<b>No sugar at all.</b> Compare it with the others.') : this.total < 12 ? `One ${name}, <b>${n}</b> teaspoons.` : last < 12 ? `That ${name} takes you past <b>12</b>, the suggested limit for a day.` : `<b>${this.total}</b> teaspoons, well past the suggested limit for a day.`)
   }
 
-  clear () { for (const b of this.bodies) { b.wakeUp(); b.velocity.set(rand(-7, 7), rand(5, 10), rand(1, 7)); b.out = 0.9 } this.queue = 0; this.total = 0; this.num.textContent = 0; this.bar.style.setProperty('--n', '0%'); this.bar.classList.remove('over'); say(this.msg, 'All clear. Cubes can be picked up and thrown, too.'); sound.boing() }
+  clear () { for (const b of this.bodies) { b.wakeUp(); b.velocity.set(rand(-7, 7), rand(5, 10), rand(1, 7)); b.out = 0.9 } this.queue = 0; this.total = 0; this.num.textContent = 0; this.bar.style.setProperty('--n', '0%'); this.bar.classList.remove('over'); say(this.msg, 'Nothing on the table yet.'); sound.boing() }
   add () {
     if (this.bodies.length >= CUBES) { this.w.removeBody(this.bodies.shift()) }
     const b = new CANNON.Body({ mass: 0.5, shape: new CANNON.Box(new CANNON.Vec3(CS / 2, CS / 2, CS / 2)), linearDamping: 0.05, angularDamping: 0.2, sleepSpeedLimit: 0.25, sleepTimeLimit: 0.4 })
@@ -166,14 +166,14 @@ vec3 push(vec3 n){return n*(1.+bump(n)*.62);}`)
     const pg = new THREE.PlaneGeometry(0.42, 0.54, 4, 4); const a = pg.attributes.position; for (let k = 0; k < a.count; k++) a.setZ(k, Math.sin(a.getX(k) * 6) * 0.04); pg.computeVertexNormals()
     this.papers = Array.from({ length: 16 }, (_, k) => { const o = mesh(pg, solid(k % 4 ? '#fffdf6' : '#ffe9a8', { side: THREE.DoubleSide })); o.userData = { a: k / 16 * TAU, r: rand(1.5, 2.7), y: rand(1.6, 4.6), v: rand(0.7, 1.4), k }; this.g.add(o); return o })
     const on = e => { if (e.type === 'keydown' && (e.repeat || (e.key !== ' ' && e.key !== 'Enter'))) return; e.preventDefault(); if (e.pointerId !== undefined) this.btn.setPointerCapture(e.pointerId); this.in = true; this.held = 0; this.btn.classList.add('down'); sound.air(true) }
-    const off = () => { if (!this.in) return; this.in = false; this.btn.classList.remove('down'); sound.air(false); if (this.held > 2.4) this.count(); else say(this.msg, 'A little slower. Hold for a count of four.') }
+    const off = () => { if (!this.in) return; this.in = false; this.btn.classList.remove('down'); sound.air(false); if (this.held > 2.4) this.count(); else say(this.msg, 'A little slower. Hold for four seconds.') }
     this.btn.addEventListener('pointerdown', on); this.btn.addEventListener('keydown', on); for (const e of ['pointerup', 'pointercancel', 'keyup', 'blur']) this.btn.addEventListener(e, off)
     this.btn.addEventListener('contextmenu', e => e.preventDefault())
   }
 
   count () {
     this.done++; this.dots.forEach((d, k) => d.classList.toggle('on', k < this.done))
-    if (this.done < 3) { say(this.msg, this.done === 1 ? 'And let it go. <b>Two more.</b>' : 'Softer already. <b>One more.</b>') } else { say(this.msg, 'The deadline is still there. It just has <b>fewer spikes</b>.'); sound.win(); this.app.walker.cheer(); burst(worldOf(this.ball), 30, [COL.mint, COL.white, COL.yellow]); setTimeout(() => { this.done = 0; this.dots.forEach(d => d.classList.remove('on')) }, 6000) }
+    if (this.done < 3) { say(this.msg, this.done === 1 ? 'Now breathe out. <b>Two more.</b>' : 'Breathe out again. <b>One more.</b>') } else { say(this.msg, 'The stress hasn’t gone, but it’s <b>easier to handle</b>.'); sound.win(); this.app.walker.cheer(); burst(worldOf(this.ball), 30, [COL.mint, COL.white, COL.yellow]); setTimeout(() => { this.done = 0; this.dots.forEach(d => d.classList.remove('on')) }, 6000) }
     this.level = [1, 0.6, 0.25, 0][Math.min(3, this.done)]; this.calmFor = 14
   }
 
@@ -207,8 +207,8 @@ class Move extends Stop {
   always (dt) { // the lap keeps its own angle so the planet can spin while the page stays still
     if (this.near > 0.9) {
       const top = calm ? 0.5 : 1.05; this.v = damp(this.v, this.go && !this.fin ? top : 0, this.go ? 2.4 : 3.2, dt); this.angle += this.v * dt
-      if (this.angle >= TAU && !this.fin) { this.angle = 0; this.v = 0; this.fin = true; sound.win(); this.app.walker.cheer(); this.app.dog.hop(); burst(new THREE.Vector3(0.5, R + 3.2, 1), 60); say(this.msg, '<b>All the way round.</b> Do it with a friend, a podcast or a dog.') } else if (this.go && !this.fin) say(this.msg, this.angle < TAU * 0.3 ? 'Off we go.' : this.angle < TAU * 0.7 ? 'Keep holding. You can see the bed from here.' : 'Nearly back where you started.')
-      else if (!this.fin && this.angle > 0.2 && this.v < 0.05) say(this.msg, 'Rest whenever you like. It still counts.')
+      if (this.angle >= TAU && !this.fin) { this.angle = 0; this.v = 0; this.fin = true; sound.win(); this.app.walker.cheer(); this.app.dog.hop(); burst(new THREE.Vector3(0.5, R + 3.2, 1), 60); say(this.msg, '<b>That’s a day’s worth.</b> It doesn’t have to be all at once.') } else if (this.go && !this.fin) say(this.msg, this.angle < TAU * 0.3 ? 'Keep holding.' : this.angle < TAU * 0.7 ? 'About halfway.' : 'Nearly there.')
+      else if (!this.fin && this.angle > 0.2 && this.v < 0.05) say(this.msg, 'Short walks count too.')
     } else { this.v = 0; const near = this.angle > Math.PI ? TAU : 0; this.angle = damp(this.angle, near, 3, dt); if (Math.abs(this.angle - near) < 0.002) this.angle = 0 }
     const f = this.fin ? 1 : clamp(this.angle / TAU); this.num.textContent = Math.round(f * 22); this.ring.style.setProperty('--f', f)
   }
@@ -239,7 +239,7 @@ class Genes extends Stop {
   deal (loud) {
     const cols = [[COL.coral, COL.yellow], [COL.blue, COL.pink], [COL.yellow, COL.coral], [COL.pink, COL.blue]]
     this.tune = this.rungs.map(r => { const p = r.userData.k < 14 ? pick(cols) : ['#fffaf1', '#fffaf1']; r.userData.a.material.color.set(p[0]); r.userData.b.material.color.set(p[1]); return Math.floor(rand(11)) })
-    if (loud) { this.playing = 0; this.pt = 0; this.spin += 3; say(this.msg, 'A brand new tune. <b>Nobody chose it.</b>'); if (!sound.on) this.app.nudgeSound() }
+    if (loud) { this.playing = 0; this.pt = 0; this.spin += 3; say(this.msg, 'A different set. <b>Nobody chooses theirs.</b>'); if (!sound.on) this.app.nudgeSound() }
   }
 
   hit (k) { const u = this.rungs[k].userData; u.sq.s = 9; sound.note(this.tune[k]) }
@@ -288,74 +288,5 @@ class Noise extends Stop {
   }
 }
 
-// ---------- 8. five percent ----------
-class Tower extends Stop {
-  constructor (app) {
-    super(7, app); this.msg = $('#towerMsg'); this.off = 0; this.lit = [0, 0, 0]; this.cols = [COL.coral, COL.yellow, COL.blue, COL.mint, COL.orange]
-    const g = new RoundedBoxGeometry(1.0, 0.42, 0.78, 3, 0.07)
-    this.blocks = Array.from({ length: 20 }, (_, k) => { const o = mesh(g, solid(this.cols[(k + Math.floor(k / 4)) % 5])); const ly = Math.floor(k / 4); const x = (k % 2 - 0.5) * 1.02; const z = ((k >> 1) % 2 - 0.5) * 0.8; o.userData = { home: new THREE.Vector3(-0.1 + x, 0.68 + ly * 0.425, -0.4 - z), f: 0, sq: new Spring(0, 220, 10), k }; o.position.copy(o.userData.home); this.g.add(o); return o })
-    this.bulbs = [0, 1, 2].map(k => { const b = new THREE.Mesh(new THREE.SphereGeometry(0.19, 20, 14), new THREE.MeshStandardMaterial({ color: '#6d7391', emissive: '#ffd24a', emissiveIntensity: 0, roughness: 0.4 })); b.position.y = 2.2; const l = new THREE.PointLight('#ffce5a', 0, 6, 1.5); l.position.y = 2.2; l.position.z = 0.5; const post = new THREE.Group(); const px = 1.95 + k; const pz = -0.5 - k * 0.3; post.position.set(px, Math.sqrt(R * R - px * px - pz * pz) - R, pz); this.g.add(post); post.add(b, l); app.label(['Blood pressure', 'Cholesterol', 'Blood sugar'][k], post, new THREE.Vector3(0, k === 1 ? 3.6 : 2.85, 0), 7); return { b, l, v: 0 } })
-    $('#takeOne').addEventListener('click', () => this.take()); $('#putBack').addEventListener('click', () => this.reset())
-    this.text()
-  }
-
-  text () {
-    $('#takeOne').disabled = this.off >= 2; $('#putBack').hidden = this.off === 0
-    say(this.msg, ['Twenty blocks. Each one is <b>5%</b>.', '<b>One block off.</b> That’s 10 pounds if you weigh 200. Look at the lamps.', '<b>Two blocks, 10%.</b> The tower is still a tower, and that’s fine.'][this.off])
-  }
-
-  take () {
-    if (this.off >= 2) return
-    const o = this.blocks[19 - this.off]; const u = o.userData; u.f = 0.0001; u.to = new THREE.Vector3(-2.3 + this.off * 0.95, 0, 0.35 + this.off * 0.35); u.to.y = Math.sqrt(R * R - u.to.x ** 2 - u.to.z ** 2) - R + 0.2; this.off++; sound.boing(); this.app.walker.cheer()
-    if (this.off === 1) [0, 1, 2].forEach(k => setTimeout(() => { if (this.off) { this.lit[k] = 1; sound.note(4 + k * 2); this.app.labels[k].el.classList.add('lit') } }, 850 + k * 320)); else setTimeout(() => sound.win(), 800)
-    this.text()
-  }
-
-  reset () { for (const o of this.blocks) if (o.userData.f) o.userData.back = true; this.off = 0; this.lit = [0, 0, 0]; this.app.labels.forEach(l => l.el.classList.remove('lit')); sound.pop(0.7); this.text() }
-  down (hit) { const b = this.blocks.find(o => hit.on(o)); if (!b) return false; if (b.userData.k === 19 - this.off && this.off < 2) this.take(); else { b.userData.sq.s = 5; sound.clink(); sound.thud() } return true }
-  update (dt, t) {
-    for (const o of this.blocks) {
-      const u = o.userData; const q = u.sq.step(dt)
-      if (u.f) { if (u.back) { u.f -= dt * 2.4; if (u.f <= 0) { u.f = 0; u.back = false; u.sq.s = -5; sound.thud() } } else if (u.f < 1) { u.f = Math.min(1, u.f + dt * 1.35); if (u.f === 1) { sound.thud(); dust(worldOf(o, 0, -0.2, 0), 10); u.sq.s = -5 } } const f = smooth(u.f); o.position.lerpVectors(u.home, u.to || u.home, f); o.position.y += Math.sin(f * Math.PI) * 1.5; o.rotation.set(0, f * 0.5, f * TAU) } else { o.position.copy(u.home); o.rotation.set(0, 0, 0) }
-      o.scale.set(1 - q * 0.2, 1 + q * 0.3, 1 - q * 0.2)
-    }
-    this.bulbs.forEach((b, k) => { b.v = damp(b.v, this.lit[k], 8, dt); const w = b.v * (calm ? 1 : 0.94 + Math.sin(t * 9 + k * 2) * 0.06); b.b.material.emissiveIntensity = w * 2.6; b.l.intensity = w * 9 })
-  }
-}
-
-// ---------- the crowd ----------
-export class Crowd {
-  constructor (app) {
-    this.app = app; this.g = new THREE.Group(); scene.add(this.g); const n = this.n = 100; this.grow = new Spring(0, 70, 11)
-    const disc = mesh(new THREE.CylinderGeometry(6.3, 5.9, 0.7, 72), solid('#8ed36b')); disc.position.y = -0.35; const rim = mesh(new THREE.CylinderGeometry(5.95, 4.6, 1.5, 72), solid('#b87845')); rim.position.y = -1.3; this.g.add(disc, rim)
-    const bg = nodes.cBody.geometry; const eg = nodes.cEyes.geometry
-    this.body = new THREE.InstancedMesh(bg, tinted('#fff'), n); this.eyes = new THREE.InstancedMesh(eg, paint, n)
-    this.pole = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.035, 0.035, 1.25, 6).translate(0, 0.62, 0), solid('#fffaf1'), n)
-    const f = new THREE.Shape(); f.moveTo(0, 0); f.lineTo(0.62, 0.2); f.lineTo(0, 0.42); this.flag = new THREE.InstancedMesh(new THREE.ExtrudeGeometry(f, { depth: 0.04, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 1 }).translate(0.02, 0.82, -0.02), solid(COL.yellow, { emissive: COL.yellow, emissiveIntensity: 0.25 }), n)
-    for (const m of [this.body, this.eyes, this.pole, this.flag]) { m.frustumCulled = false; m.castShadow = m !== this.eyes; this.g.add(m) }
-    const order = Array.from({ length: n }, (_, k) => k).sort(() => Math.random() - 0.5)
-    this.p = Array.from({ length: n }, (_, k) => { const r = 0.585 * Math.sqrt(k + 0.5); const a = k * 2.39996; const w = rand(0.78, 1.2); return { x: Math.cos(a) * r, z: Math.sin(a) * r, w, h: rand(0.8, 1.15), y: 0, v: 0, rot: rand(-0.4, 0.4), f: new Spring(0, 150, 10), rank: order[k], ph: rand(9), on: false } })
-    this.p.forEach((p, k) => this.body.setColorAt(k, new THREE.Color(pick(SKINS))))
-    this.count = 0; this.num = $('#crowdNum'); this.msg = $('#crowdMsg')
-    this.btns = $$('[data-crowd]'); for (const b of this.btns) b.addEventListener('click', () => this.show(b))
-  }
-
-  show (b) { this.btns.forEach(x => x.setAttribute('aria-pressed', x === b)); const n = +b.dataset.crowd; this.count = n; this.num.textContent = n; say(this.msg, b.dataset.text); sound.pop(); let c = 0; for (const p of this.p) { const on = p.rank < n; if (on !== p.on) { p.on = on; p.f.delay = (p.rank % 40) * 0.018; if (on) setTimeout(() => { p.v = 4.6; if (c++ % 4 === 0) sound.note(p.rank % 11) }, p.f.delay * 1000) } } }
-  down (hit) { const h = hit.ray.intersectObject(this.body)[0]; if (!h) return false; const me = this.p[h.instanceId]; for (const p of this.p) { const d = Math.hypot(p.x - me.x, p.z - me.z); if (d < 1.9) setTimeout(() => { p.v = 5.4 - d * 1.5 }, d * 110) } sound.pop(rand(0.8, 1.5)); return true }
-  update (dt, t, amt) {
-    this.grow.to = amt; const g = Math.max(0.001, this.grow.step(dt)); this.g.visible = g > 0.01; if (!this.g.visible) return
-    this.g.scale.setScalar(g); this.g.position.set(0, R - (1 - g) * 5, 0); this.g.rotation.y = (1 - amt) * 2.4
-    const L = this.app.look
-    for (let k = 0; k < this.n; k++) {
-      const p = this.p[k]; if (p.v || p.y > 0) { p.y += p.v * dt; p.v -= 15 * dt; if (p.y <= 0) { p.y = 0; p.v = 0 } }
-      const b = calm ? 1 : 1 + Math.sin(t * 2.2 + p.ph) * 0.02 + p.v * 0.02; const s = 0.6
-      M.compose(V.set(p.x, p.y, p.z), Q.setFromEuler(E.set(0, p.rot + L.x * 0.5, 0)), S3.set(s * p.w, s * p.h * b, s * p.w)); this.body.setMatrixAt(k, M); this.eyes.setMatrixAt(k, M)
-      p.f.to = p.on ? 1 : 0; const f = Math.max(0, p.f.step(dt)); M.compose(V.set(p.x + 0.3 * s, p.y + 0.45 * s, p.z), Q.setFromEuler(E.set(0, 0, calm ? 0 : Math.sin(t * 3 + p.ph) * 0.08)), S3.setScalar(f * 0.95)); this.pole.setMatrixAt(k, M); this.flag.setMatrixAt(k, M)
-    }
-    for (const m of [this.body, this.eyes, this.pole, this.flag]) m.instanceMatrix.needsUpdate = true
-    this.body.boundingSphere = null
-  }
-}
-
-export const makeStops = app => [new Sleep(app), new Street(app), new Lunch(app), new Stress(app), new Move(app), new Genes(app), new Noise(app), new Tower(app)]
+export const makeStops = app => [new Sleep(app), new Street(app), new Lunch(app), new Stress(app), new Move(app), new Genes(app), new Noise(app)]
 export { planet }

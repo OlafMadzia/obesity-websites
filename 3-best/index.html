@@ -1,211 +1,231 @@
 <!DOCTYPE html>
-<html lang="en" class="flat">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Weight of a Day</title>
-<meta name="description" content="Walk around a very small planet and find out what really shapes our weight, from sleep and streets to genes and lunch.">
-<meta name="theme-color" content="#ffb59a">
-<meta property="og:title" content="The Weight of a Day">
-<meta property="og:description" content="A walk around a very small planet, and everything on it that shapes our weight.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obesity: causes, health effects and treatment | The Weight of a Day</title>
+<meta name="description" content="More than a billion people live with obesity. Learn what it is, why it happens, what it does to the body and what can help.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="More than a billion people live with obesity">
+<meta property="og:description" content="What obesity is, why it happens, what it does to the body and what can help.">
 <meta property="og:image" content="https://olafmadzia.github.io/obesity-websites/3-best/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg">
-<link rel="preload" href="fonts/grandstander-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/parkinsans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script>document.documentElement.classList.remove("flat")</script>
+<script>document.documentElement.className = 'js'</script>
 </head>
 <body>
-<a class="skip" href="#after">Skip the walk and go to the facts</a>
-<div id="ruler" aria-hidden="true"></div>
-<div id="sky" aria-hidden="true"></div>
-<div id="title"><h1>The weight <span>of a day</span></h1></div>
-<canvas id="world" aria-hidden="true"></canvas>
-<div id="tags" aria-hidden="true"></div>
-<div id="load" role="status"><i></i>Winding up the planet</div>
-
-<div id="hud">
-  <b id="clock">6:30 am</b>
-  <nav id="days" aria-label="Stops in the day">
-    <a href="#s0" title="Sleep"><span>Sleep</span></a><a href="#s1" title="Street"><span>Street</span></a><a href="#s2" title="Lunch"><span>Lunch</span></a><a href="#s3" title="Stress"><span>Stress</span></a><a href="#s4" title="Move"><span>Move</span></a><a href="#s5" title="Genes"><span>Genes</span></a><a href="#s6" title="Food noise"><span>Food noise</span></a><a href="#s7" title="Five percent"><span>Five percent</span></a>
-    <i></i>
-  </nav>
-</div>
-<button id="sound" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.6L13 19V5L7.600 9.500z"/><path class="w" d="M16 9c1.600 1.800 1.600 4.200 0 6M18.500 6.500c3 3.200 3 7.800 0 11"/></svg><span>Sound off</span></button>
-
-<main>
-<section id="top" data-leg>
-  <div class="intro">
-    <p>Obesity isn’t one choice. It’s sleep, streets, stress, genes and lunch. Take a walk around a very small planet and see.</p>
-    <a id="start" class="btn big" href="#s0">Start walking</a>
+<a class="skip" href="#main">Skip to content</a>
+<header id="bar">
+  <div class="wrap">
+    <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 8v8.500l5.500 3.500" fill="none" stroke="#e8503f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>The Weight of a Day</a>
+    <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" aria-label="Main"><a href="#problem">The problem</a><a href="#health">Health effects</a><a href="#causes">Causes</a><a href="#help">What helps</a><a href="#bmi">BMI</a><a href="#sources">Sources</a></nav>
   </div>
-  <div class="dress">
-    <p id="dressLabel">Who’s walking today?</p>
-    <div id="skins" role="group" aria-label="Color"></div>
-    <div id="shapes" role="group" aria-label="Shape">
-      <button type="button" aria-label="Classic"><i style="--w:20px;--h:27px"></i></button><button type="button" aria-label="Round"><i style="--w:27px;--h:25px"></i></button><button type="button" aria-label="Tall"><i style="--w:17px;--h:32px"></i></button><button type="button" aria-label="Big"><i style="--w:25px;--h:32px"></i></button><button type="button" aria-label="Small"><i style="--w:16px;--h:20px"></i></button>
+</header>
+
+<main id="main">
+<section id="top" class="hero">
+  <div class="wrap lead-in">
+    <h1>More than a billion people live with obesity</h1>
+    <div>
+      <p>It’s a chronic disease with many causes, and it can be treated. Learn why it happens, what it does to the body and what helps.</p>
+      <p class="go"><a class="btn" href="#causes">See the causes</a><a class="more" href="#help">What helps</a></p>
     </div>
   </div>
-  <p class="hint">Drag the planet to spin it. Tap the grass and something grows.</p>
+  <div class="count wrap">
+    <p aria-live="polite"><b id="crowdNum">14</b> <span id="crowdMsg">in every 100 people worldwide have obesity</span></p>
+    <div class="seg" role="group" aria-label="Choose a group">
+      <button type="button" aria-pressed="true" data-n="14" data-text="in every 100 people worldwide have obesity">Worldwide</button><button type="button" aria-pressed="false" data-n="40" data-text="in every 100 U.S. adults have obesity">U.S. adults</button><button type="button" aria-pressed="false" data-n="21" data-text="in every 100 U.S. children and teens have obesity">U.S. children</button>
+    </div>
+  </div>
+  <div id="crowd" aria-hidden="true"></div>
+</section>
+<p class="wrap note under">People are marked at random. You can’t tell someone’s health, or how hard they’re trying, by looking. Figures: <a href="https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight">WHO, 2024</a>, CDC <a href="https://www.cdc.gov/nchs/products/databriefs/db508.htm">adults</a> and <a href="https://www.cdc.gov/nchs/data/hestat/hestat112.htm">children</a>, 2021 to 2023.</p>
+
+<section id="problem" class="band">
+  <div class="wrap two wide-right">
+    <div>
+      <h2>Far more common than a generation ago</h2>
+      <p class="big">Obesity means having enough excess body fat to put your health at risk. The World Health Organization classes it as a chronic disease, so it lasts a long time and often needs ongoing care.</p>
+      <p>In the United States the adult rate has leveled off in recent surveys. The rate for children and teens hasn’t. At 21.1%, it’s the highest so far.</p>
+    </div>
+    <figure id="trend">
+      <figcaption>Percent of Americans with obesity</figcaption>
+      <div class="plot"></div>
+      <details><summary>Show the numbers</summary>
+        <table><thead><tr><th scope="col">Survey years</th><th scope="col">Adults, 20 and older</th><th scope="col">Children and teens, 2 to 19</th></tr></thead>
+        <tbody><tr><th scope="row">1999–2000</th><td>30.5%</td><td>13.9%</td></tr><tr><th scope="row">2015–2016</th><td>39.6%</td><td>18.5%</td></tr><tr><th scope="row">2017–2018</th><td>42.4%</td><td>19.3%</td></tr><tr><th scope="row">2021–2023</th><td>40.3%</td><td>21.1%</td></tr></tbody></table>
+      </details>
+      <p class="note">Selected survey years. Adult figures are adjusted for age. Source: CDC, <a href="https://www.cdc.gov/nchs/products/databriefs/db508.htm">adults</a> and <a href="https://www.cdc.gov/nchs/data/hestat/hestat112.htm">children</a></p>
+    </figure>
+  </div>
 </section>
 
-<section class="stop" id="s0" data-leg data-stop="0"><div class="panel"><div class="say">
-  <h2>Sleep gets a vote</h2>
-  <p>Adults need 7 to 9 hours a night. After short ones, people in lab studies ate about 250 to 385 extra calories the next day.</p>
-  <label class="row" for="hours">Hours of sleep <output id="hoursOut" for="hours">6 hours</output></label>
-  <input id="hours" type="range" min="4" max="10" step="0.5" value="6">
-  <p class="msg" id="sleepMsg" aria-live="polite"></p>
-  <p class="src"><a href="https://www.niddk.nih.gov/health-information/weight-management/adult-overweight-obesity/factors-affecting-weight-health">NIDDK</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/30870662/">2019 review</a>, <a href="https://www.nature.com/articles/ejcn2016201">2016 review</a></p>
-</div></div></section>
-
-<section class="stop" id="s1" data-leg data-stop="1"><div class="panel"><div class="say">
-  <h2>Your street chooses with you</h2>
-  <p class="live">On a corner with only a burger stand, one choice is easy. Build this street a few more.</p><p class="plainly">When the only shop for miles is a burger stand, one choice is easy. A grocery store, a playground, a shady path and a bus make other choices easy too.</p>
-  <div class="chips">
-    <button type="button" class="btn" data-build="bGrocery" aria-pressed="false">Grocery store</button><button type="button" class="btn" data-build="bPark" aria-pressed="false">Playground</button><button type="button" class="btn" data-build="bWalk" aria-pressed="false">Shady path</button><button type="button" class="btn" data-build="bBus" aria-pressed="false">Bus</button>
+<section id="health" class="band navy">
+  <div class="wrap">
+    <div class="head"><h2>What it can do to the body</h2><p class="big">Obesity raises the chance of several health problems. A higher risk isn’t a certainty, and losing even a little weight can lower it.</p></div>
+    <div class="anatomy">
+      <svg id="body" viewBox="40 8 220 606" aria-hidden="true">
+        <g class="skin"><ellipse cx="150" cy="56" rx="29" ry="38"/><path transform="translate(150)" d="M0 80H13C13 99 15 107 31 112 52 118 63 126 67 148 72 176 75 202 81 232 87 262 92 288 95 311 99 326 99 342 93 350 87 355 81 349 80 337 79 319 75 306 71 289 65 262 58 240 53 208 51 197 50 187 49 178 49 210 45 230 45 250 46 272 56 290 59 318 63 360 58 402 51 440 49 456 53 480 51 505 47 540 41 560 39 578 41 588 50 597 47 603 41 609 22 609 18 602 16 592 19 584 19 574 20 545 14 510 15 480 15 465 17 455 16 440 14 400 8 370 4 338L0 332z"/><path transform="translate(150) scale(-1 1)" d="M0 80H13C13 99 15 107 31 112 52 118 63 126 67 148 72 176 75 202 81 232 87 262 92 288 95 311 99 326 99 342 93 350 87 355 81 349 80 337 79 319 75 306 71 289 65 262 58 240 53 208 51 197 50 187 49 178 49 210 45 230 45 250 46 272 56 290 59 318 63 360 58 402 51 440 49 456 53 480 51 505 47 540 41 560 39 578 41 588 50 597 47 603 41 609 22 609 18 602 16 592 19 584 19 574 20 545 14 510 15 480 15 465 17 455 16 440 14 400 8 370 4 338L0 332z"/></g>
+        <g data-o="mind heart"><path d="M126 52c0-16 11-24 24-24s24 8 24 24c0 10-5 18-12 20-4 2-8-1-12-1s-8 3-12 1c-7-2-12-10-12-20z"/></g>
+        <g data-o="sleep"><path d="M150 92v70M150 162l-14 14M150 162l14 14" class="line"/><path d="M142 168c-18-8-30 22-31 58-1 14 28 10 31-2zM158 168c18-8 30 22 31 58 1 14-28 10-31-2z"/></g>
+        <g data-o="heart"><path d="M158 222c-20-12-22-24-18-31 4-8 14-7 18 1 4-8 14-9 18-1 4 7 2 19-18 31z"/></g>
+        <g data-o="liver"><path d="M110 248c18-9 54-11 72-2-4 14-22 18-38 22-20 5-33 4-34-20z"/><path d="M126 284c9-3 14 5 11 13-2 6 2 11-4 14-9 2-15-24-7-27zM174 284c-9-3-14 5-11 13 2 6-2 11 4 14 9 2 15-24 7-27z"/></g>
+        <g data-o="sugar"><path d="M128 276c8-8 22-5 32-9 12-4 24-3 26 3 2 7-14 8-24 12-12 5-30 8-34-6z"/></g>
+        <g data-o="cancer"><path d="M122 330v-42c0-6 4-8 9-8h38c6 0 9 3 9 8v32c0 8-8 8-14 8s-14 0-14 10" class="line colon"/></g>
+        <g data-o="joints"><circle cx="120" cy="326" r="12"/><circle cx="180" cy="326" r="12"/><circle cx="117" cy="458" r="13"/><circle cx="183" cy="458" r="13"/><circle cx="121" cy="574" r="9"/><circle cx="179" cy="574" r="9"/></g>
+      </svg>
+      <div id="effects">
+        <div><h3><button type="button" aria-expanded="true" data-e="sugar">Type 2 diabetes</button></h3><p>Blood sugar stays too high. Over time this can damage the heart, kidneys, nerves and eyes.</p></div>
+        <div><h3><button type="button" aria-expanded="false" data-e="heart">Heart disease and stroke</button></h3><p>Obesity can raise blood pressure and cholesterol, which are major causes of both.</p></div>
+        <div><h3><button type="button" aria-expanded="false" data-e="sleep">Sleep apnea</button></h3><p>Breathing stops and starts during sleep. Obesity is a common cause in adults.</p></div>
+        <div><h3><button type="button" aria-expanded="false" data-e="liver">Liver and kidney disease</button></h3><p>Fat can build up in the liver and damage it. High blood pressure and diabetes can harm the kidneys.</p></div>
+        <div><h3><button type="button" aria-expanded="false" data-e="joints">Joint pain</button></h3><p>Extra weight puts pressure on joints. Obesity is a leading risk factor for osteoarthritis in the knees, hips and ankles.</p></div>
+        <div><h3><button type="button" aria-expanded="false" data-e="cancer">Some cancers</button></h3><p>The risk of several types is higher, including cancers of the colon and rectum.</p></div>
+        <div><h3><button type="button" aria-expanded="false" data-e="mind">Mental health</button></h3><p>Being judged or treated unfairly because of weight is linked to stress and poorer mental health. It also keeps people away from the doctor.</p></div>
+        <p class="note">Sources: <a href="https://www.niddk.nih.gov/health-information/weight-management/adult-overweight-obesity/health-risks">NIDDK</a>, <a href="https://www.apa.org/monitor/2022/03/news-weight-stigma">American Psychological Association</a></p>
+      </div>
+    </div>
   </div>
-  <p class="msg" id="streetMsg" aria-live="polite"><b>1</b> easy choice on this street.</p>
-  <p class="src">In a 12-year study of 8,777 neighborhoods in Ontario, Canada, overweight and obesity rose in the least walkable ones but not in the most walkable. That’s a link, not proof. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5793858">JAMA, 2016</a></p>
-</div></div></section>
+</section>
 
-<section class="stop" id="s2" data-leg data-stop="2"><div class="panel"><div class="say">
-  <h2>You can drink a pile of sugar</h2>
-  <p class="live">One cube is one teaspoon. Pour a few 12-ounce drinks and see what lands on the table.</p><p class="plainly">A 12-ounce soda has about 10 teaspoons of sugar, a sweet tea 7 and a sports drink 5. Water has none. The suggested limit for a whole day is about 12.</p>
-  <div class="chips">
-    <button type="button" class="btn" data-drink="0" data-color="#7fd0f2">Water</button><button type="button" class="btn" data-drink="5" data-color="#ff8a3d">Sports drink</button><button type="button" class="btn" data-drink="7" data-color="#c9822f">Sweet tea</button><button type="button" class="btn" data-drink="10" data-color="#5b2d20">Soda</button>
+<section id="causes" class="band">
+  <div class="wrap">
+    <div class="head"><h2>Why it happens, hour by hour</h2><p class="big">There’s rarely one reason. Follow a single day to see seven things that shape a person’s weight, many of them outside their control.</p></div>
+    <div id="day">
+      <div id="tabs" role="tablist" aria-label="Seven causes through the day">
+        <button type="button" role="tab" id="t0" aria-controls="p0" aria-selected="true"><small>7:00 am</small>Sleep</button><button type="button" role="tab" id="t1" aria-controls="p1" aria-selected="false" tabindex="-1"><small>8:30 am</small>Your street</button><button type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1"><small>12:30 pm</small>Drinks</button><button type="button" role="tab" id="t3" aria-controls="p3" aria-selected="false" tabindex="-1"><small>3:00 pm</small>Stress</button><button type="button" role="tab" id="t4" aria-controls="p4" aria-selected="false" tabindex="-1"><small>5:30 pm</small>Movement</button><button type="button" role="tab" id="t5" aria-controls="p5" aria-selected="false" tabindex="-1"><small>7:00 pm</small>Genes</button><button type="button" role="tab" id="t6" aria-controls="p6" aria-selected="false" tabindex="-1"><small>9:00 pm</small>Food noise</button>
+      </div>
+      <div class="stage">
+        <div class="panels">
+          <div role="tabpanel" id="p0" aria-labelledby="t0" tabindex="-1">
+            <h3>Short nights make you hungrier</h3>
+            <p>Adults aged 18 to 64 need 7 to 9 hours of sleep. After short nights, people in lab studies ate about 250 to 385 extra calories the next day.</p>
+            <div class="try"><label class="row" for="hours">Hours of sleep <output id="hoursOut" for="hours">6 hours</output></label><input id="hours" type="range" min="4" max="10" step="0.5" value="6"><p class="msg" id="sleepMsg" aria-live="polite"></p></div>
+            <p class="note"><a href="https://www.niddk.nih.gov/health-information/weight-management/adult-overweight-obesity/factors-affecting-weight-health">NIDDK</a>, <a href="https://pubmed.ncbi.nlm.nih.gov/30870662/">2019 review</a>, <a href="https://www.nature.com/articles/ejcn2016201">2016 review</a></p>
+          </div>
+          <div role="tabpanel" id="p1" aria-labelledby="t1" tabindex="-1">
+            <h3>Your street sets your options</h3>
+            <p>Healthy choices are easier when they’re close, safe and affordable. In a 12-year study of 8,777 neighborhoods in Ontario, Canada, overweight and obesity rose in the least walkable ones but not in the most walkable. That’s a link, not proof.</p>
+            <div class="try"><p class="row">Add something to this street</p><div class="chips"><button type="button" class="chip" data-build="bGrocery" aria-pressed="false">Grocery store</button><button type="button" class="chip" data-build="bPark" aria-pressed="false">Playground</button><button type="button" class="chip" data-build="bWalk" aria-pressed="false">Shady path</button><button type="button" class="chip" data-build="bBus" aria-pressed="false">Bus</button></div><p class="msg" id="streetMsg" aria-live="polite"><b>1</b> easy choice on this street.</p></div>
+            <p class="note"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5793858">JAMA, 2016</a>, <a href="https://www.niddk.nih.gov/health-information/weight-management/adult-overweight-obesity/factors-affecting-weight-health">NIDDK</a></p>
+          </div>
+          <div role="tabpanel" id="p2" aria-labelledby="t2" tabindex="-1">
+            <h3>Sugar is easy to drink</h3>
+            <p>A 12-ounce soda has about 10 teaspoons of sugar. The suggested limit for a whole day is about 12. Each cube here is one teaspoon.</p>
+            <div class="try"><p class="row">Pour a 12-ounce drink <output><span id="sugarNum">0</span> tsp</output></p><div class="chips"><button type="button" class="chip" data-drink="0" data-color="#7fd0f2">Water</button><button type="button" class="chip" data-drink="5" data-color="#ff8a3d">Sports drink</button><button type="button" class="chip" data-drink="7" data-color="#c9822f">Sweet tea</button><button type="button" class="chip" data-drink="10" data-color="#5b2d20">Soda</button></div><div id="sugarBar"><i></i><em>Daily limit</em></div><p class="msg" id="sugarMsg" aria-live="polite">Nothing on the table yet.</p><button type="button" id="clearTable" class="link">Start over</button></div>
+            <p class="note">Limit for a 2,000-calorie day: <a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet">WHO</a>. Drinks: <a href="https://www.cdc.gov/healthy-weight-growth/rethink-your-drink/index.html">CDC</a></p>
+          </div>
+          <div role="tabpanel" id="p3" aria-labelledby="t3" tabindex="-1">
+            <h3>Stress builds up</h3>
+            <p>Long-term stress is linked to weight gain, and so is depression. Slow breathing won’t fix the cause of either, but it can help you settle in the moment.</p>
+            <div class="try"><button type="button" class="btn hold" id="breathe"><span>Hold to breathe in</span></button><p id="breaths" aria-hidden="true"><i></i><i></i><i></i></p><p class="msg" id="breathMsg" aria-live="polite">Hold for four seconds, then let go for four.</p></div>
+            <p class="note"><a href="https://www.niddk.nih.gov/health-information/weight-management/adult-overweight-obesity/factors-affecting-weight-health">NIDDK</a></p>
+          </div>
+          <div role="tabpanel" id="p4" aria-labelledby="t4" tabindex="-1">
+            <h3>Long days leave little time to move</h3>
+            <p>Adults need at least 150 minutes of moderate activity a week, such as brisk walking. Spread over seven days, that’s about 22 minutes.</p>
+            <div class="try lap"><button type="button" class="btn hold" id="lap"><span>Hold to walk</span></button><div id="lapRing"><b id="lapNum">0</b><small>min</small></div><p class="msg" id="lapMsg" aria-live="polite">Hold the button to walk one full lap.</p></div>
+            <p class="note"><a href="https://www.cdc.gov/physical-activity-basics/guidelines/">CDC</a></p>
+          </div>
+          <div role="tabpanel" id="p5" aria-labelledby="t5" tabindex="-1">
+            <h3>Some of it is inherited</h3>
+            <p>Studies of twins and families put 40% to 70% of the differences in obesity between people down to genes. The colored rungs on this model show that range.</p>
+            <div class="try"><button type="button" class="btn" id="shuffle">Show another person’s genes</button><p class="msg" id="geneMsg" aria-live="polite">Nobody chooses the set they’re born with.</p></div>
+            <p class="note"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8459824">Nature Reviews Genetics</a></p>
+          </div>
+          <div role="tabpanel" id="p6" aria-labelledby="t6" tabindex="-1">
+            <h3>Some brains keep asking for food</h3>
+            <p>Some people think about food all day, even when they’re full. Many call it food noise. Medicines such as semaglutide copy GLP-1, a gut hormone that tells the brain you’ve had enough. They can have side effects and aren’t right for everyone.</p>
+            <div class="try"><label class="row" for="volume">Turn the noise down</label><input id="volume" type="range" min="0" max="10" step="1" value="9"><p class="msg" id="noiseMsg" aria-live="polite"></p></div>
+            <p class="note"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10674813">Research review</a>, <a href="https://www.niddk.nih.gov/health-information/weight-management/prescription-medications-treat-overweight-obesity">NIDDK</a></p>
+          </div>
+        </div>
+        <div id="frame"><div id="sky"></div><canvas id="world" aria-hidden="true"></canvas><button id="sound" type="button" aria-pressed="false"><span>Sound off</span></button></div>
+      </div>
+      <div class="steps"><button type="button" class="link" id="prev">Earlier</button><button type="button" class="link" id="next">Later in the day</button></div>
+    </div>
+    <div class="two also">
+      <div><h3>Health conditions</h3><p>An underactive thyroid, polycystic ovary syndrome (PCOS) and Cushing’s syndrome can all lead to weight gain.</p></div>
+      <div><h3>Medicines</h3><p>So can some antidepressants, antipsychotics, beta blockers and steroids. Don’t stop one on your own. Ask your doctor if there’s another option.</p></div>
+      <p class="note"><a href="https://www.niddk.nih.gov/health-information/weight-management/adult-overweight-obesity/factors-affecting-weight-health">NIDDK</a>, <a href="https://www.nhlbi.nih.gov/health/overweight-and-obesity/causes">National Heart, Lung, and Blood Institute</a></p>
+    </div>
   </div>
-  <div class="meter"><b><span id="sugarNum">0</span> teaspoons</b><div id="sugarBar"><i></i><em>12 a day</em></div></div>
-  <p class="msg" id="sugarMsg" aria-live="polite">The table’s all yours.</p>
-  <p class="src"><button type="button" id="clearTable" class="link live">Clear the table</button> Limit for a 2,000-calorie day: <a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet">WHO</a>. Drinks: <a href="https://www.cdc.gov/healthy-weight-growth/rethink-your-drink/index.html">CDC</a></p>
-</div></div></section>
+</section>
 
-<section class="stop" id="s3" data-leg data-stop="3"><div class="panel"><div class="say">
-  <h2>Stress finds the snack drawer</h2>
-  <p>Long-term stress is linked to weight gain. Three slow breaths won’t move a deadline, but they might take the edge off.</p>
-  <button type="button" class="btn big hold" id="breathe"><span>Hold to breathe in</span></button>
-  <p id="breaths" aria-hidden="true"><i></i><i></i><i></i></p>
-  <p class="msg" id="breathMsg" aria-live="polite">Hold for four, then let go for four.</p>
-  <p class="src"><a href="https://www.niddk.nih.gov/health-information/weight-management/adult-overweight-obesity/factors-affecting-weight-health">NIDDK</a></p>
-</div></div></section>
-
-<section class="stop" id="s4" data-leg data-stop="4"><div class="panel"><div class="say">
-  <h2>One lap will do</h2>
-  <p>Adults need at least 150 minutes of movement a week. Spread it over seven days and it’s about 22 minutes.</p>
-  <div class="lap"><button type="button" class="btn big hold" id="lap"><span>Hold to walk</span></button><div id="lapRing"><b id="lapNum">0</b><small>min</small></div></div>
-  <p class="msg" id="lapMsg" aria-live="polite">Someone’s been waiting for this.</p>
-  <p class="src"><a href="https://www.cdc.gov/physical-activity-basics/guidelines/">CDC</a></p>
-</div></div></section>
-
-<section class="stop" id="s5" data-leg data-stop="5"><div class="panel"><div class="say">
-  <h2>Some of it was planted before you</h2>
-  <p>Studies of twins and families put 40% to 70% of the differences in obesity between people down to genes.<span class="live"> Those are the bright rungs. Tap them, or drag across.</span></p>
-  <div class="chips"><button type="button" class="btn big" id="shuffle">Deal new genes</button></div>
-  <p class="msg" id="geneMsg" aria-live="polite">Every family tree plays its own tune.</p>
-  <p class="src"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8459824">Nature Reviews Genetics</a></p>
-</div></div></section>
-
-<section class="stop" id="s6" data-leg data-stop="6"><div class="panel"><div class="say">
-  <h2>Turn down the food noise</h2>
-  <p>Some people can’t stop thinking about food, even when they’re full. Many call it food noise. It isn’t greed.</p>
-  <label class="row" for="volume">Volume</label>
-  <input id="volume" type="range" min="0" max="10" step="1" value="9">
-  <p class="msg" id="noiseMsg" aria-live="polite"></p>
-  <p>Medicines like semaglutide copy GLP-1, a gut hormone that tells the brain you’ve had enough. They can have side effects and aren’t right for everyone.</p>
-  <p class="src"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10674813">Research review</a>, <a href="https://www.niddk.nih.gov/health-information/weight-management/prescription-medications-treat-overweight-obesity">NIDDK</a></p>
-</div></div></section>
-
-<section class="stop" id="s7" data-leg data-stop="7"><div class="panel"><div class="say">
-  <h2>A small change is a big deal</h2>
-  <p class="live">Say this tower is a person’s weight. Losing just 5% can start to improve blood pressure, cholesterol and blood sugar.</p><p class="plainly">Losing just 5% of your weight can start to improve blood pressure, cholesterol and blood sugar. That’s 10 pounds if you weigh 200.</p>
-  <div class="chips"><button type="button" class="btn big" id="takeOne">Take one block off</button><button type="button" class="btn" id="putBack" hidden>Put it back</button></div>
-  <p class="msg" id="towerMsg" aria-live="polite"></p>
-  <p class="src"><a href="https://www.cdc.gov/healthy-weight-growth/losing-weight/index.html">CDC</a></p>
-</div></div></section>
-
-<section class="stop" id="s8" data-leg><div class="panel"><div class="say">
-  <h2>You’ve got company</h2>
-  <p class="live">If 100 people stood here, how many would have obesity?</p><p class="plainly">In 2024 about 1 in 7 people in the world had obesity. In the United States it’s about 2 in 5 adults, and about 1 in 5 children and teens.</p>
-  <div class="chips">
-    <button type="button" class="btn" data-crowd="14" aria-pressed="false" data-text="About <b>1 in 7 people</b> worldwide, all ages, in 2024.">The world</button><button type="button" class="btn" data-crowd="40" aria-pressed="false" data-text="About <b>2 in 5 adults</b> in the United States.">U.S. adults</button><button type="button" class="btn" data-crowd="21" aria-pressed="false" data-text="About <b>1 in 5 children and teens</b> in the United States.">U.S. kids</button>
+<section id="help" class="band green">
+  <div class="wrap">
+    <div class="two five">
+      <div><h2>A small change counts</h2><p class="big">Losing 5% of your weight can start to improve blood pressure, cholesterol and blood sugar. You don’t have to reach a “healthy” BMI to benefit.</p></div>
+      <div class="tool">
+        <label class="row" for="weight">If you weigh <output id="weightOut" for="weight">200 pounds</output></label>
+        <input id="weight" type="range" min="120" max="400" step="5" value="200">
+        <div id="blocks" aria-hidden="true"></div>
+        <p class="answer" aria-live="polite">5% is <b id="five">10 pounds</b></p>
+        <p class="note"><a href="https://www.cdc.gov/healthy-weight-growth/losing-weight/index.html">CDC</a></p>
+      </div>
+    </div>
+    <div class="options">
+      <div><h3>Everyday changes</h3><p>More vegetables, fruit, beans and whole grains. Water in place of sugary drinks. A brisk walk and a regular bedtime. They’re good for you even if your weight stays the same.</p><p class="note"><a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet">WHO</a>, <a href="https://www.cdc.gov/physical-activity-basics/guidelines/">CDC</a></p></div>
+      <div><h3>Medicine</h3><p>An option for adults with a BMI of 30 or more, or 27 with a related problem such as high blood pressure. Many are weekly injections. Two daily GLP-1 pills are also approved in the U.S.</p><p class="note"><a href="https://www.niddk.nih.gov/health-information/weight-management/prescription-medications-treat-overweight-obesity">NIDDK</a>, <a href="https://www.npr.org/2025/12/23/g-s1-103424/us-approve-pill-for-weight-loss">NPR</a>, <a href="https://www.pbs.org/newshour/health/fda-grants-speedy-approval-to-eli-lillys-weight-loss-pill-for-obesity">PBS News</a></p></div>
+      <div><h3>Surgery</h3><p>A serious step that means lifelong changes to how you eat. It may be an option from a BMI of 40, or lower when obesity is causing other serious health problems.</p><p class="note"><a href="https://www.niddk.nih.gov/health-information/weight-management/bariatric-surgery/potential-candidates">NIDDK</a></p></div>
+    </div>
   </div>
-  <p class="tally"><b id="crowdNum">0</b> of 100</p>
-  <p class="msg" id="crowdMsg" aria-live="polite">Pick a group and watch the flags.</p>
-  <p class="src"><span class="live">Flags land at random. </span>You can’t tell how hard someone is trying by looking. <a href="https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight">WHO</a>, <a href="https://www.cdc.gov/nchs/products/databriefs/db508.htm">CDC adults</a>, <a href="https://www.cdc.gov/nchs/data/hestat/hestat112.htm">CDC children</a></p>
-</div></div></section>
+</section>
 
-<div id="after" tabindex="-1">
-<section class="band sunny"><div class="peeps" style="--at:50%;--lean:0deg;--drop:6px"><button type="button" class="peep" data-c="var(--skin)" data-tall="1" style="--s:84px" aria-label="Say hello"></button></div>
+<section id="talk" class="band">
   <div class="wrap two">
-    <div class="rise">
-      <h2>It was never one thing</h2>
-      <p class="lead">A short night, a long shift, a street with no shops, a family tree. Weight is what a whole life adds up to, and obesity is a health condition, not a verdict on anyone.</p>
-      <p class="lead">So, what else have you heard?</p>
-    </div>
-    <div class="rise" id="deck">
-      <div id="cards"><div id="deckEnd" aria-live="polite"></div></div>
-      <p id="deckNote" aria-live="polite"></p>
-      <div class="chips center"><button type="button" class="btn" id="notQuite">Not quite</button><button type="button" class="btn" id="isTrue">True</button></div>
+    <div><h2>Talk to a doctor</h2><p class="big">They can look for causes you may not know about and set a realistic goal with you. Choose the questions you’d like to ask and take the list along.</p>
+      <p class="care"><b>If food or weight is causing you distress, tell someone.</b> Skipping meals, eating in secret or feeling out of control around food can be signs of an eating disorder. It can affect people of any size, and a doctor can help.</p></div>
+    <div class="tool">
+      <fieldset id="asks"><legend>Questions for my doctor</legend>
+        <label><input type="checkbox" checked>Is my weight affecting my health right now?</label><label><input type="checkbox" checked>Could a medicine I take be part of this?</label><label><input type="checkbox">Should I be checked for sleep apnea?</label><label><input type="checkbox" checked>What would be a good first goal for me?</label><label><input type="checkbox">Can you refer me to a dietitian?</label><label><input type="checkbox">Would medicine make sense for me?</label>
+      </fieldset>
+      <button type="button" class="btn" id="copyList">Copy my list</button>
     </div>
   </div>
 </section>
 
-<section class="band sky"><div class="peeps" style="--at:76%;--lean:4deg;--drop:1.1vw"><button type="button" class="peep" data-c="#7b6ad6" data-tall="1.12" style="--s:70px" aria-label="Say hello"></button><button type="button" class="peep" data-c="#57c08a" data-tall="0.86" style="--s:56px" aria-label="Say hello"></button></div>
+<section id="bmi" class="band sky">
   <div class="wrap two flip">
-    <form id="bmi" class="rise" autocomplete="off">
+    <form id="calc" class="tool" autocomplete="off">
       <fieldset class="seg"><legend class="vh">Units</legend><input type="radio" name="units" id="usu" checked><label for="usu">Feet and pounds</label><input type="radio" name="units" id="metric"><label for="metric">Metric</label></fieldset>
       <div id="us" class="fields"><label>Feet<input id="ft" type="number" inputmode="numeric" min="3" max="8" placeholder="5"></label><label>Inches<input id="inch" type="number" inputmode="numeric" min="0" max="11" placeholder="8"></label><label>Pounds<input id="lb" type="number" inputmode="decimal" min="50" max="900" placeholder="180"></label></div>
       <div id="si" class="fields" hidden><label>Centimeters<input id="cm" type="number" inputmode="decimal" min="90" max="250" placeholder="173"></label><label>Kilograms<input id="kg" type="number" inputmode="decimal" min="20" max="400" placeholder="82"></label></div>
       <div id="line" aria-hidden="true"><div id="pin"><b></b><i></i></div><div class="zones"><span style="flex:3.5">Under</span><span style="flex:6.5">Healthy</span><span style="flex:5">Over</span><span style="flex:15">Obesity</span></div><div class="ticks"><i style="left:11.67%">18.5</i><i style="left:33.33%">25</i><i style="left:50%">30</i></div></div>
       <p id="bmiOut" aria-live="polite"></p>
     </form>
-    <div class="rise">
-      <h2>Check your number, if you want to</h2>
-      <p class="lead">Body mass index compares weight with height. It’s quick, which is why doctors start there. It’s also a bit blunt.</p>
-      <ul class="plain"><li>It can’t tell muscle from fat.</li><li>It doesn’t show where fat is stored, and around the waist matters most.</li><li>It’s for adults 20 and over. Kids need a <a href="https://www.cdc.gov/bmi/index.html">different chart</a>.</li></ul>
-      <p class="src">Nothing you type leaves this page. Ranges: <a href="https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html">CDC</a></p>
+    <div>
+      <h2>Check your BMI</h2>
+      <p class="big">Body mass index compares weight with height. It’s a quick first check, not a diagnosis.</p>
+      <ul><li>It can’t tell muscle from fat.</li><li>It doesn’t show where fat is stored. Fat around the waist is linked to more health problems.</li><li>It may not reflect risk equally well for everyone. Some people of Asian ancestry have health risks at a lower BMI.</li><li>This one is for adults 20 and over. <a href="https://www.cdc.gov/bmi/index.html">Children need a different chart</a>.</li></ul>
+      <p class="note">Nothing you type leaves this page. Ranges: <a href="https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html">CDC</a>. Limits: <a href="https://www.niddk.nih.gov/health-information/weight-management/adult-overweight-obesity">NIDDK</a></p>
     </div>
   </div>
 </section>
 
-<section class="band coral"><div class="peeps" style="--at:30%;--lean:-3deg;--drop:.8vw"><button type="button" class="peep" data-c="#5b8df6" data-tall="0.95" style="--s:78px" aria-label="Say hello"></button></div>
-  <div class="wrap">
-    <div class="rise head"><h2>Where help comes from</h2><p class="lead">Most people need more than advice. These are real options, and they can be combined.</p></div>
-    <div class="help rise">
-      <div><h3>A plan that fits</h3><p>A doctor or dietitian can look for causes and set a goal with you. Losing 5% over six months is a common place to start.</p><p class="src"><a href="https://www.niddk.nih.gov/health-information/weight-management/adult-overweight-obesity/treatment">NIDDK</a></p></div>
-      <div><h3>Medicine</h3><p>An option for adults with a BMI of 30 or more, or 27 with a related condition such as high blood pressure. Some are weekly shots. Two daily GLP-1 pills are now approved in the U.S. as well.</p><p class="src"><a href="https://www.niddk.nih.gov/health-information/weight-management/prescription-medications-treat-overweight-obesity">NIDDK</a>, <a href="https://www.npr.org/2025/12/23/g-s1-103424/us-approve-pill-for-weight-loss">NPR</a>, <a href="https://www.pbs.org/newshour/health/fda-grants-speedy-approval-to-eli-lillys-weight-loss-pill-for-obesity">PBS News</a></p></div>
-      <div><h3>Surgery</h3><p>A serious step with lifelong changes. It may be considered from a BMI of 40, or lower when obesity is causing other serious health problems.</p><p class="src"><a href="https://www.niddk.nih.gov/health-information/weight-management/bariatric-surgery/potential-candidates">NIDDK</a></p></div>
-    </div>
-    <div class="two ask">
-      <div class="rise"><h3>Bring a list</h3><p>Appointments go fast. Tap the questions you’d like to ask.</p>
-        <div class="chips" id="asks"><button type="button" class="btn" aria-pressed="false">Is my weight affecting my health right now?</button><button type="button" class="btn" aria-pressed="false">Could a medicine I take be part of this?</button><button type="button" class="btn" aria-pressed="false">Should I be checked for sleep apnea?</button><button type="button" class="btn" aria-pressed="false">What would be a good first goal for me?</button><button type="button" class="btn" aria-pressed="false">Can you refer me to a dietitian?</button><button type="button" class="btn" aria-pressed="false">Would medicine make sense for me?</button></div></div>
-      <div class="rise pad"><h3>Questions for my doctor</h3><p id="empty">Nothing here yet.</p><ul id="mine"></ul><button type="button" class="btn" id="copyList" disabled>Copy my list</button></div>
-    </div>
-    <p class="care rise"><b>If food or weight is causing you distress,</b> please tell someone. Eating in secret, skipping meals or feeling out of control around food can be signs of an eating disorder. It happens to people of every size, and a doctor can help.</p>
-  </div>
-</section>
-
-<section class="band night"><div class="peeps" style="--at:66%;--lean:2deg;--drop:.6vw"><button type="button" class="peep" data-c="#ff9fc0" data-tall="0.9" style="--s:60px" aria-label="Say hello"></button><button type="button" class="peep" data-c="#f2c9a0" data-tall="1.1" style="--s:80px" aria-label="Say hello"></button><button type="button" class="peep" data-c="#ffc93c" data-tall="1" style="--s:66px" aria-label="Say hello"></button></div>
+<section id="myths" class="band">
   <div class="wrap two">
-    <div class="rise">
-      <h2>Send a postcard home</h2>
-      <p class="lead">Pick one small thing for today. One is plenty.</p>
-      <div class="chips" id="steps"><button type="button" class="btn" aria-pressed="true" data-step="go for a 22-minute walk">A walk</button><button type="button" class="btn" aria-pressed="false" data-step="go to bed half an hour early">An early night</button><button type="button" class="btn" aria-pressed="false" data-step="swap one sugary drink for water">A glass of water</button><button type="button" class="btn" aria-pressed="false" data-step="take three slow breaths">Three breaths</button><button type="button" class="btn" aria-pressed="false" data-step="be kinder about bodies">A kinder word</button></div>
-      <label class="name">Your name, if you like<input id="who" type="text" maxlength="18" autocomplete="off"></label>
-      <button type="button" class="btn big" id="save">Save the postcard</button>
-    </div>
-    <div class="rise frame"><canvas id="postcard" width="1200" height="800" role="img" aria-label="A postcard showing your walker and the dog on the small planet"></canvas></div>
+    <div><h2>True or false?</h2><p class="big">Myths about obesity make it harder to talk about and harder to treat. See which of these six you’d have believed.</p></div>
+    <div id="deck"><div id="cards"><div id="deckEnd" aria-live="polite"></div></div><p id="deckNote" aria-live="polite"></p><div class="chips center"><button type="button" class="btn" id="isTrue">True</button><button type="button" class="btn" id="notQuite">False</button></div></div>
   </div>
 </section>
+</main>
 
-<footer class="band grass"><div class="peeps" style="--at:50%;--lean:0deg;--drop:5px"><button type="button" class="peep" data-c="var(--skin)" data-tall="1" style="--s:84px" aria-label="Say hello"></button></div>
+<footer id="sources" class="band navy">
   <div class="wrap">
-    <p><b>The Weight of a Day</b> is general information, not medical advice. It was made for a project comparing three websites and hasn’t been reviewed by a doctor. Talk to one about your own health.</p>
-    <p>Facts last checked December 12, 2026. Sources are linked beside each fact.<br><a href="#top">Back to the planet</a> &nbsp; <a href="../">See the other websites</a></p>
+    <h2>Sources</h2>
+    <div class="refs">
+      <div><h3>Numbers</h3><ul><li><a href="https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight">Obesity and overweight</a>, WHO</li><li><a href="https://www.cdc.gov/nchs/products/databriefs/db508.htm">Adult obesity, 2021 to 2023</a>, CDC</li><li><a href="https://www.cdc.gov/nchs/data/hestat/hestat112.htm">Obesity in children and teens</a>, CDC</li><li><a href="https://www.cdc.gov/bmi/adult-calculator/bmi-categories.html">Adult BMI categories</a>, CDC</li></ul></div>
+      <div><h3>Causes</h3><ul><li><a href="https://www.niddk.nih.gov/health-information/weight-management/adult-overweight-obesity/factors-affecting-weight-health">Factors affecting weight and health</a>, NIDDK</li><li><a href="https://www.nhlbi.nih.gov/health/overweight-and-obesity/causes">Causes of overweight and obesity</a>, NHLBI</li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8459824">The genetics of obesity</a>, Nature Reviews Genetics</li><li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5793858">Neighborhood walkability and obesity</a>, JAMA</li></ul></div>
+      <div><h3>Health and treatment</h3><ul><li><a href="https://www.niddk.nih.gov/health-information/weight-management/adult-overweight-obesity/health-risks">Health risks</a>, NIDDK</li><li><a href="https://www.niddk.nih.gov/health-information/weight-management/adult-overweight-obesity/treatment">Treatment</a>, NIDDK</li><li><a href="https://www.niddk.nih.gov/health-information/weight-management/prescription-medications-treat-overweight-obesity">Prescription medicines</a>, NIDDK</li><li><a href="https://www.niddk.nih.gov/health-information/weight-management/bariatric-surgery/potential-candidates">Who surgery may suit</a>, NIDDK</li></ul></div>
+    </div>
+    <div class="fine"><p>This site gives general information, not medical advice. It was made for a project comparing three websites and hasn’t been reviewed by a doctor, so please talk to one about your own health. NIDDK is the U.S. National Institute of Diabetes and Digestive and Kidney Diseases.</p><p>Facts last checked December 12, 2026. <a href="../">See the other websites</a></p></div>
   </div>
 </footer>
-</div>
-</main>
 <script type="module" src="app.js"></script>
 </body>
 </html>
